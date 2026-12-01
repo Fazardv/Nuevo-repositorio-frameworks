@@ -1,16 +1,21 @@
 # Catálogo de Videojuegos
+Gestión de videojuegos y plataformas con API REST e interfaz web.
 
-Aplicación web para gestionar un catálogo de videojuegos (listar, crear, marcar favoritos o actualizar y eliminar registros) conectada a una API REST con base de datos SQLite y Prisma.
+## Tecnologías
+Express, Prisma, SQLite · React, Vite · Git, GitHub, Render
 
-## Cómo arrancar el proyecto
+## Estructura
+- `api-videojuegos/` API Express + Prisma + SQLite
+- `videojuegos-frontend/` Interfaz React + Vite
 
-Necesitas tener dos terminales abiertas (una para el backend y otra para el frontend):
+## Ejecución en local
+1. **Backend:** copiar `api-videojuegos/.env.example` a `api-videojuegos/.env`, ejecutar `npm install`, `npx prisma migrate dev` y `npm run dev`.
+2. **Frontend:** copiar `videojuegos-frontend/.env.example` a `videojuegos-frontend/.env`, ejecutar `npm install` y `npm run dev`.
 
-### 1. Backend (`api-videojuegos`)
-Asegúrate de tener configurado tu archivo `.env` a partir de `.env.example` y arranca el servidor:
+## Variables de entorno
+Ver `api-videojuegos/.env.example` y `videojuegos-frontend/.env.example` (sin valores secretos).
 
-```bash
-cd api-videojuegos
-npm install
-npx prisma generate
-npm run dev
+## Despliegue
+- Frontend: `https://...onrender.com`
+- API: `https://...onrender.com`
+- Nota: la base de datos SQLite del plan gratuito es efímera.
