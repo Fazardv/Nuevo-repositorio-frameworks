@@ -8,8 +8,7 @@ export default defineConfig({
   migrations: {
     path: "prisma/migrations",
   },
-  datasource: {
-    //lo hago a mano pq no me funciona si lo pongo como lo dice a la correccion
-    url: "file:./dev.db",
+datasource: {
+  url: process.env.DATABASE_URL ?? "file:./dev.db",
   },
 });
