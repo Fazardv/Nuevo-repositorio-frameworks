@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
-import { obtenerVideojuegos, crearVideojuego, modificarVideojuego, eliminarVideojuego } from "./services/videojuegosApi";
+import { obtenerVideojuegos, obtenerPlataformas, crearVideojuego, modificarVideojuego, eliminarVideojuego } from "./services/videojuegosApi";
 import VideojuegoItem from "./components/VideojuegoItem";
 import VideojuegoForm from "./components/VideojuegoForm";
 
 function App() {
   const [videojuegos, setVideojuegos] = useState([]);
+  const [plataformas, setPlataformas] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [errorCarga, setErrorCarga] = useState("");
   const [aviso, setAviso] = useState(null);
@@ -15,8 +16,12 @@ function App() {
   const cargarDatos = useCallback(async () => {
     try {
       setErrorCarga("");
-      const datos = await obtenerVideojuegos();
+      const [datos, listaPlataformas] = await Promise.all([
+        obtenerVideojuegos(),
+        obtenerPlataformas(),
+      ]);
       setVideojuegos(datos);
+      setPlataformas(listaPlataformas);
     } catch (err) {
       setErrorCarga(err.message);
     }
@@ -102,7 +107,7 @@ function App() {
       )}
 
       {/* Formulario de Creación */}
-      <VideojuegoForm onCrear={manejarCrear} />
+      <VideojuegoForm onCrear={manejarCrear} plataformas={plataformas} />
 
       <h2>Lista de Videojuegos ({videojuegos.length})</h2>
 

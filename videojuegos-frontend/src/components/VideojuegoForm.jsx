@@ -7,7 +7,9 @@ function VideojuegoForm({ onCrear, plataformas = [] }) {
   const [puntuacion, setPuntuacion] = useState("");
   const [desarrollador, setDesarrollador] = useState("");
   const [favorito, setFavorito] = useState(false);
-  const [plataformaId, setPlataformaId] = useState(plataformas[0]?.id ?? 1);
+  const [plataformaId, setPlataformaId] = useState("");
+  // si el usuario no ha elegido, se usa la primera plataforma cargada
+  const plataformaSeleccionada = plataformaId || String(plataformas[0]?.id ?? "");
   const [enviando, setEnviando] = useState(false);
 
   async function manejarSubmit(evento) {
@@ -21,7 +23,7 @@ function VideojuegoForm({ onCrear, plataformas = [] }) {
       puntuacion: puntuacion ? Number(puntuacion) : null,
       desarrollador: desarrollador.trim() || "Estudio Independiente",
       favorito: Boolean(favorito),
-      plataformaId: Number(plataformaId),
+      plataformaId: Number(plataformaSeleccionada),
     });
 
     setEnviando(false);
@@ -32,7 +34,7 @@ function VideojuegoForm({ onCrear, plataformas = [] }) {
       setPuntuacion("");
       setDesarrollador("");
       setFavorito(false);
-      setPlataformaId(plataformas[0]?.id ?? 1);
+      setPlataformaId("");
     }
   }
 
@@ -108,7 +110,7 @@ function VideojuegoForm({ onCrear, plataformas = [] }) {
       <label>
         Plataforma *
         <select
-          value={plataformaId}
+          value={plataformaSeleccionada}
           onChange={(e) => setPlataformaId(e.target.value)}
           required
         >
