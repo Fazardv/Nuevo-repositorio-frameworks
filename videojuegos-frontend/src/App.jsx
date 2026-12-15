@@ -83,7 +83,7 @@ function App() {
 
   return (
     <main>
-      <h1>Catálogo de Videojuegos (Frontend)</h1>
+      <h1>Catálogo de Videojuegos (Desplegado en Render)</h1>
 
       {/* Sección para gestionar la API Key protegida en sessionStorage */}
       <section style={{ marginBottom: "1.5rem", padding: "1rem", background: "#eef2f5", borderRadius: "6px" }}>
