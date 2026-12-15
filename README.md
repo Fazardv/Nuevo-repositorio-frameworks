@@ -16,6 +16,7 @@ Express, Prisma, SQLite · React, Vite · Git, GitHub, Render
 Ver `api-videojuegos/.env.example` y `videojuegos-frontend/.env.example` (sin valores secretos).
 
 ## Despliegue
-- Frontend: `https://...onrender.com`
-- API: `https://...onrender.com`
-- Nota: la base de datos SQLite del plan gratuito es efímera.
+- Frontend: `https://https://videojuego-web.onrender.com/`
+- API: `https://https://videojuegos-apinew.onrender.com/`
+
+- Nota: El backend gratuito usa un istema de archivo efimeros; SQLite no garantiza persistencia tras reinicios o redespliegue. Ademas, el servicio se suspende tras 15 minutos in tráfico: la primera peticion puede tardar hasta un minuto.
